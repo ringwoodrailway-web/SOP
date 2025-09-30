@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Railway: CX Superstar Training</title>
+    <style>
+        /* --- Branding & Layout --- */
+        :root {
+            --railway-dark: #223a54; /* Deep Blue from Logo */
+            --railway-gold: #b28c5a; /* Gold/Brown from Logo */
+            --railway-light: #f4f2e8; /* Off-White for text/background */
+            --railway-accent: #e76f51; /* A rich, readable accent color */
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--railway-light);
+            color: var(--railway-dark);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 5px solid var(--railway-gold);
+            margin-bottom: 30px;
+        }
+        .logo-img {
+            max-width: 300px;
+            height: auto;
+        }
+        h1 {
+            color: var(--railway-dark);
+            font-size: 2em;
+            margin-top: 10px;
+        }
+        h2 {
+            color: var(--railway-dark);
+            border-bottom: 2px solid var(--railway-accent);
+            padding-bottom: 5px;
+            margin-top: 40px;
+            font-size: 1.5em;
+        }
+        h3 {
+            color: var(--railway-accent);
+            margin-top: 25px;
+        }
+
+        /* --- Tables & Metrics --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: var(--railway-gold);
+            color: white;
+        }
+        td:nth-child(1) {
+            font-weight: bold;
+            width: 30%;
+        }
+        .kpm-table th {
+            background-color: var(--railway-dark);
+        }
+        .kpm-table td:nth-child(2) {
+            color: var(--railway-accent);
+            font-weight: bold;
+        }
+
+        /* --- Quiz & Results --- */
+        #quiz-section {
+            background-color: #f4f8f9;
+            padding: 25px;
+            border: 1px dashed var(--railway-dark);
+            margin-top: 40px;
+        }
+        .question {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px dotted #ccc;
+        }
+        .question p {
+            font-weight: bold;
+            color: var(--railway-dark);
+        }
+        .quiz-option {
+            margin-right: 15px;
+        }
+        #quiz-submit, .certificate-button {
+            padding: 10px 20px;
+            background-color: var(--railway-accent);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        #quiz-submit:hover, .certificate-button:hover {
+            background-color: #d15c40;
+        }
+        #results {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .pass { background-color: #e6ffe6; color: green; }
+        .fail { background-color: #ffe6e6; color: red; }
+        #certificate-area {
+            display: none;
+            text-align: center;
+            margin-top: 30px;
+            padding: 30px;
+            border: 3px solid var(--railway-gold);
+            background-color: #fffaf0;
+        }
+        #cert-input-name {
+            padding: 8px;
+            font-size: 1em;
+            width: 80%;
+            max-width: 300px;
+            border: 1px solid var(--railway-gold);
+            border-radius: 4px;
+        }
+        canvas {
+            border: 1px solid #ccc;
+            display: none; /* Hidden canvas used for generation */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <!-- NOTE: The logo image must be hosted or base64 encoded for a true standalone file. 
+             For this exercise, we will assume the logo image is available via a URL or a placeholder: -->
+        <img src="https://i.imgur.com/your-logo-placeholder.png" alt="The Railway Logo - Pub Kitchen Garden" class="logo-img">
+        <!-- **IMPORTANT:** Replace the src above with the actual logo image URL or base64 data. -->
+        <h1>High-Performance Order of Service (SOP)</h1>
+        <p>Your guide to Customer Experience (CX) excellence and operational success.</p>
+    </header>
+
+    <h2>📊 Key Performance Metrics (KPMs) - *Targets for Success*</h2>
+    <table class="kpm-table">
+        <thead>
+            <tr>
+                <th>Metric</th>
+                <th>Target</th>
+                <th>Revenue/CX Impact</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>**Greet Time**</td>
+                <td>**< 30 Seconds**</td>
+                <td>Sets the pace; reduces anxiety.</td>
+            </tr>
+            <tr>
+                <td>**Order Securing Time**</td>
+                <td>**< 8 Minutes**</td>
+                <td>Maximizes initial drink sale window.</td>
+            </tr>
+            <tr>
+                <td>**Check Back Protocol**</td>
+                <td>**2 Minutes (after food drop)**</td>
+                <td>Reduces complaints; maximizes repeat drink sales.</td>
+            </tr>
+            <tr>
+                <td>**Table Turn/Reset Time**</td>
+                <td>**< 3 Minutes**</td>
+                <td>Increases cover count and overall revenue.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <hr>
+
+    <h2>PHASE 1: PREP & READINESS (OPENING)</h2>
+    <h3>Goal: Section 100% operational 30 Minutes Prior to opening.</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Status</th>
+                <th>Mandatory Action</th>
+                <th>Detail & CX Standard</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>**✅ Mis en Place**</td>
+                <td>**Mise en Place Checklist Sign-Off**</td>
+                <td>Blankets out, Candles lit, Plants watered, Tables & Chairs clean.</td>
+            </tr>
+            <tr>
+                <td>**🔋 Tech Check**</td>
+                <td>**Charge & Test All Devices**</td>
+                <td>iPad/Terminal must be **100% charged**. Test card reader connectivity *now*.</td>
+            </tr>
+            <tr>
+                <td>**🍽️ Caddies Standard**</td>
+                <td>**Full Stocked and Visually Checked**</td>
+                <td>**Mandate:** Stocked to **Caddy Standard Photo Guide** (6 Menus, 6 Features, 1 Drink List, Napkins, Full Cutlery slots, S&P).</td>
+            </tr>
+            <tr>
+                <td>**🗣️ BOH Briefing**</td>
+                <td>**Attend Pre-Shift & Know the Flow**</td>
+                <td>Receive upselling targets, section, buzzer number, and know the day's **wait time** based on OpenTable capacity.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>PHASE 2: GUEST ARRIVAL & ORDERING</h2>
+    <h3>Goal: Execute the Seating Protocol seamlessly and secure the order quickly.</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Status</th>
+                <th>Mandatory Action</th>
+                <th>Detail & Timing</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>**👋 Greet & Seat**</td>
+                <td>**The 4-Point Seating Protocol**</td>
+                <td>**Timing: < 30 Seconds.** 1. Welcome. 2. Proactive Allergy Check. 3. Seat. 4. Open table on OpenTable immediately.</td>
+            </tr>
+            <tr>
+                <td>**💬 Allergy Check**</td>
+                <td>**Mandatory Scripting**</td>
+                <td>*"Before you settle in, does anyone at the table have any allergies or dietary requirements?"* (Input immediately).</td>
+            </tr>
+            <tr>
+                <td>**📝 Take Order**</td>
+                <td>**Engage with Suggestive Selling**</td>
+                <td>**Timing: < 8 Minutes.** Suggestive sell. **Mandate:** Read the full order back to the guest for 100% accuracy.</td>
+            </tr>
+             <tr>
+                <td>**📞 Walk-In Advisory**</td>
+                <td>**Manage Wait Time Expectations**</td>
+                <td>If a slot is heavily booked, provide an immediate and honest wait time.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>PHASE 3: THE DINING EXPERIENCE (FLOW)</h2>
+    <h3>Goal: Proactive service to resolve issues and maximize secondary revenue.</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Status</th>
+                <th>Mandatory Action</th>
+                <th>Detail & CX Standard</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>**🏃 Order Delivery**</td>
+                <td>**Run to Your Table**</td>
+                <td>**Mandate:** Server who took the order delivers the food/drinks.</td>
+            </tr>
+            <tr>
+                <td>**⏱️ Check Back**</td>
+                <td>**The Two-Minute / Two-Bite Protocol**</td>
+                <td>**Timing: Exactly 2 Minutes after food delivery.** **Script:** *"How is everything tasting? Can I get you any more drinks or a side of sauce?"* (Peak upsell window).</td>
+            </tr>
+            <tr>
+                <td>**🥛 Clear Glassware**</td>
+                <td>**Keep the Table Clean & Tidy**</td>
+                <td>Continuously clear empty glasses and bottles to encourage additional drink orders.</td>
+            </tr>
+        </tbody>
+    </table>
+
+     <h2>PHASE 4: CLOSURE & RESET</h2>
+    <h3>Goal: Efficiently turn the table and ensure a positive final impression.</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Status</th>
+                <th>Mandatory Action</th>
+                <th>Detail & Timing</th>
+            </tr>
+        </thead>
+        <tbody>
+             <tr>
+                <td>**🍽️ Final Clearance**</td>
+                <td>**Clear and Suggest Desserts**</td>
+                <td>**Mandate:** Clear all dinner plates. Clear all non-essential items. **Script:** *Suggestive Sell* the feature dessert/coffee.</td>
+            </tr>
+            <tr>
+                <td>**💰 Settle Bill**</td>
+                <td>**Personalized Guest Retention**</td>
+                <td>Process payment efficiently. **Mandate:** End with a genuine, personal thank you and a *call-to-return*.</td>
+            </tr>
+            <tr>
+                <td>**🧹 Table Turn**</td>
+                <td>**The 3-Minute Table Reset**</td>
+                <td>**Timing: < 3 Minutes** from guest departure. Clean, sweep, and reset to the **Caddy Standard Photo Guide**.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <hr>
+
+    <!-- --- POP QUIZ SECTION --- -->
+    <div id="quiz-section">
+        <h2>🚀 CX Knowledge Check</h2>
+        <p>Test your knowledge. You must achieve **90% or higher** to pass and receive your certificate.</p>
+        
+        <form id="quiz-form">
+            <!-- Q1 -->
+            <div class="question">
+                <p>1. What is the mandatory time target for the Greet Time upon a guest's arrival?</p>
+                <label class="quiz-option"><input type="radio" name="q1" value="A"> 60 Seconds</label>
+                <label class="quiz-option"><input type="radio" name="q1" value="B"> < 30 Seconds</label>
+                <label class="quiz-option"><input type="radio" name="q1" value="C"> < 5 Minutes</label>
+            </div>
+            <!-- Q2 -->
+            <div class="question">
+                <p>2. The Proactive Allergy Check is part of which SOP?</p>
+                <label class="quiz-option"><input type="radio" name="q2" value="A"> The Two-Minute Check Back Protocol</label>
+                <label class="quiz-option"><input type="radio" name="q2" value="B"> The 4-Point Seating Protocol</label>
+                <label class="quiz-option"><input type="radio" name="q2" value="C"> The 3-Minute Table Reset</label>
+            </div>
+            <!-- Q3 -->
+            <div class="question">
+                <p>3. What is the maximum acceptable time to secure the food and drink order?</p>
+                <label class="quiz-option"><input type="radio" name="q3" value="A"> < 15 Minutes</label>
+                <label class="quiz-option"><input type="radio" name="q3" value="B"> < 8 Minutes</label>
+                <label class="quiz-option"><input type="radio" name="q3" value="C"> No set time, as long as it's polite</label>
+            </div>
+            <!-- Q4 -->
+            <div class="question">
+                <p>4. When should the "Two-Minute / Two-Bite Protocol" (peak upsell window) be executed?</p>
+                <label class="quiz-option"><input type="radio" name="q4" value="A"> After clearing plates</label>
+                <label class="quiz-option"><input type="radio" name="q4" value="B"> Exactly 2 Minutes after food delivery</label>
+                <label class="quiz-option"><input type="radio" name="q4" value="C"> When the guest waves you over</label>
+            </div>
+            <!-- Q5 -->
+            <div class="question">
+                <p>5. What is the mandatory goal for the Table Turn/Reset Time?</p>
+                <label class="quiz-option"><input type="radio" name="q5" value="A"> < 3 Minutes</label>
+                <label class="quiz-option"><input type="radio" name="q5" value="B"> < 5 Minutes</label>
+                <label class="quiz-option"><input type="radio" name="q5" value="C"> Whenever the host is ready to seat the next table</label>
+            </div>
+            <!-- Q6 -->
+            <div class="question">
+                <p>6. What must be checked about the iPad/Terminal during the **Prep & Readiness** phase?</p>
+                <label class="quiz-option"><input type="radio" name="q6" value="A"> It is present in the section</label>
+                <label class="quiz-option"><input type="radio" name="q6" value="B"> It is 100% charged and tested for connectivity</label>
+                <label class="quiz-option"><input type="radio" name="q6" value="C"> It has the latest menu updates</label>
+            </div>
+            <!-- Q7 -->
+            <div class="question">
+                <p>7. The Caddies must be stocked according to the:</p>
+                <label class="quiz-option"><input type="radio" name="q7" value="A"> Caddy Standard Photo Guide</label>
+                <label class="quiz-option"><input type="radio" name="q7" value="B"> Personal preference of the server</label>
+                <label class="quiz-option"><input type="radio" name="q7" value="C"> Manager’s daily instruction</label>
+            </div>
+            <!-- Q8 -->
+            <div class="question">
+                <p>8. What is the mandatory final part of the **Settle Bill** action?</p>
+                <label class="quiz-option"><input type="radio" name="q8" value="A"> Advising them to leave a review</label>
+                <label class="quiz-option"><input type="radio" name="q8" value="B"> The call-to-return/personal invitation back</label>
+                <label class="quiz-option"><input type="radio" name="q8" value="C"> Counting the cash/checking the till balance</label>
+            </div>
+            <!-- Q9 -->
+            <div class="question">
+                <p>9. What is the main purpose of "Reading the full order back" to the guest?</p>
+                <label class="quiz-option"><input type="radio" name="q9" value="A"> To confirm the server’s memory</label>
+                <label class="quiz-option"><input type="radio" name="q9" value="B"> To maximize upselling</label>
+                <label class="quiz-option"><input type="radio" name="q9" value="C"> To ensure 100% accuracy and reduce complaints</label>
+            </div>
+            <!-- Q10 -->
+            <div class="question">
+                <p>10. What is the first thing a walk-in must be advised of if the section is heavily booked?</p>
+                <label class="quiz-option"><input type="radio" name="q10" value="A"> The full OpenTable booking list</label>
+                <label class="quiz-option"><input type="radio" name="q10" value="B"> An immediate and honest wait time</label>
+                <label class="quiz-option"><input type="radio" name="q10" value="C"> The nearest available alternative restaurant</label>
+            </div>
+            
+            <div id="results"></div>
+            <button type="button" id="quiz-submit" onclick="submitQuiz()">Submit Test</button>
+        </form>
+    </div>
+
+    <!-- --- CERTIFICATE SECTION --- -->
+    <div id="certificate-area">
+        <h2>CONGRATULATIONS! You are a CX Superstar!</h2>
+        <p>Please enter your name below to generate your official, downloadable certificate.</p>
+        <input type="text" id="cert-input-name" placeholder="Enter Full Name">
+        <button type="button" class="certificate-button" onclick="generateCertificate()">Download Certificate</button>
+    </div>
+    
+    <!-- Hidden Canvas for Certificate Generation -->
+    <canvas id="certificateCanvas" width="800" height="600"></canvas>
+
+</div>
+
+<script>
+    const answers = {
+        q1: 'B', q2: 'B', q3: 'B', q4: 'B', q5: 'A',
+        q6: 'B', q7: 'A', q8: 'B', q9: 'C', q10: 'B'
+    };
+    const totalQuestions = Object.keys(answers).length;
+    const requiredScore = Math.ceil(totalQuestions * 0.9); // 9 out of 10
+
+    function submitQuiz() {
+        let score = 0;
+        const form = document.getElementById('quiz-form');
+        const resultsDiv = document.getElementById('results');
+
+        // Check if all questions are answered
+        let allAnswered = true;
+        for (let i = 1; i <= totalQuestions; i++) {
+            if (!form.elements[`q${i}`].value) {
+                allAnswered = false;
+                break;
+            }
+        }
+
+        if (!allAnswered) {
+            resultsDiv.className = 'fail';
+            resultsDiv.innerHTML = '<strong>Please answer all questions before submitting.</strong>';
+            return;
+        }
+
+        // Calculate Score
+        for (let i = 1; i <= totalQuestions; i++) {
+            const userAnswer = form.elements[`q${i}`].value;
+            if (userAnswer === answers[`q${i}`]) {
+                score++;
+            }
+        }
+
+        resultsDiv.innerHTML = `You scored <strong>${score} out of ${totalQuestions}</strong>. (${(score / totalQuestions * 100).toFixed(0)}%)`;
+
+        if (score >= requiredScore) {
+            // PASS
+            resultsDiv.className = 'pass';
+            resultsDiv.innerHTML += '<br>✅ **CONGRATULATIONS! You passed!** You are ready to deliver CX Excellence.';
+            document.getElementById('quiz-submit').style.display = 'none';
+            document.getElementById('certificate-area').style.display = 'block';
+            
+            // Auto-scroll to certificate
+            document.getElementById('certificate-area').scrollIntoView({ behavior: 'smooth' });
+
+        } else {
+            // FAIL
+            resultsDiv.className = 'fail';
+            resultsDiv.innerHTML += `<br>❌ **FAIL.** You need a score of ${requiredScore} or higher. Please review the SOP and try again.`;
+            
+            // Clear current selection to force a re-test
+            // This loop unchecks all radio buttons
+            const radioButtons = form.querySelectorAll('input[type="radio"]');
+            radioButtons.forEach(radio => radio.checked = false);
+        }
+    }
+    
+    function generateCertificate() {
+        const name = document.getElementById('cert-input-name').value.trim();
+        if (!name) {
+            alert("Please enter your name to generate the certificate.");
+            return;
+        }
+
+        const canvas = document.getElementById('certificateCanvas');
+        const ctx = canvas.getContext('2d');
+        const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+        // --- Certificate Design ---
+        
+        // 1. Background and Border (Gold)
+        ctx.fillStyle = '#fffaf0'; // Light background
+        ctx.fillRect(0, 0, 800, 600);
+        ctx.strokeStyle = '#b28c5a'; // Gold border
+        ctx.lineWidth = 20;
+        ctx.strokeRect(10, 10, 780, 580);
+        ctx.lineWidth = 2;
+        ctx.strokeRect(30, 30, 740, 540);
+
+        // 2. Title and Theme (Deep Blue)
+        ctx.fillStyle = '#223a54';
+        ctx.font = '24px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('The Railway', 400, 90);
+
+        ctx.font = '50px Arial';
+        ctx.fillText('Certificate of Excellence', 400, 160);
+
+        // 3. Award Text
+        ctx.fillStyle = '#000000';
+        ctx.font = '20px Arial';
+        ctx.fillText('This is to certify that', 400, 240);
+
+        // 4. Employee Name (Gold/Accent)
+        ctx.fillStyle = '#e76f51'; 
+        ctx.font = '40px Arial';
+        ctx.fillText(name.toUpperCase(), 400, 310);
+
+        // 5. Award Title (Bold)
+        ctx.fillStyle = '#223a54'; 
+        ctx.font = '30px Arial';
+        ctx.fillText('Has successfully completed the SOP training and is certified as a', 400, 380);
+        
+        ctx.fillStyle = '#b28c5a'; 
+        ctx.font = '50px Arial';
+        ctx.fillText('CUSTOMER EXPERIENCE (CX) SUPERSTAR', 400, 440);
+
+        // 6. Signature and Date
+        ctx.fillStyle = '#000000';
+        ctx.font = '18px Arial';
+        ctx.textAlign = 'left';
+        ctx.fillText(`Date Completed: ${date}`, 100, 520);
+        
+        ctx.textAlign = 'center';
+        ctx.font = '18px Arial';
+        ctx.fillText('General Manager', 600, 550);
+        
+        // Simple signature line
+        ctx.beginPath();
+        ctx.moveTo(500, 520);
+        ctx.lineTo(700, 520);
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // 7. Download
+        const image = canvas.toDataURL("image/png");
+        const link = document.createElement('a');
+        link.download = `CX_Superstar_Certificate_${name.replace(/\s/g, '_')}.png`;
+        link.href = image;
+        link.click();
+    }
+</script>
+
+</body>
+</html>
